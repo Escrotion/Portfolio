@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Pablo Rodríguez Gniadek</title>
+  <meta name="description" content="Portfolio de Pablo Rodríguez Gniadek, estudiante de Ingeniería Informática en la Universidad de Jaén.">
+
+  <link rel="stylesheet" href="estilos.css">
+  <!-- "defer" hace que el JavaScript espere a que el HTML esté cargado -->
+  <script src="telaranas.js" defer></script>
+</head>
+<body>
+
+  <!-- Dos lienzos donde JavaScript dibuja las telarañas:
+       uno detrás del texto y otro delante -->
+  <canvas id="lienzo-fondo" aria-hidden="true"></canvas>
+  <canvas id="lienzo-frente" aria-hidden="true"></canvas>
+
+  <!-- Dos controles pequeños en las esquinas. El de volver solo sale
+       cuando estás dentro de un apartado -->
+  <div class="controles">
+    <a class="boton" id="volver" href="#inicio" hidden>Volver a las telarañas</a>
+    <button type="button" id="boton-modo" hidden>Ver sin animación</button>
+  </div>
+
+  <!-- Los "créditos" de la intro. Son decoración: por eso van con aria-hidden -->
+  <div class="intro" aria-hidden="true">
+    <p class="credito credito-izquierda">Un proyecto de invierno</p>
+    <p class="credito credito-derecha">tejido con HTML, CSS y&nbsp;JavaScript</p>
+  </div>
+  <button type="button" id="boton-saltar" hidden>Saltar intro</button>
+
+  <main>
+    <!-- Cada <section class="escena"> es una parada del viaje.
+         El <div class="panel"> es el cuadro de texto sujeto por la telaraña. -->
+
+    <section class="escena" id="inicio">
+      <div class="panel panel-inicio">
+        <div class="presentacion">
+          <h1>Pablo Rodríguez Gniadek</h1>
+          <p class="entradilla">Estudio tercero de Ingeniería Informática en la Universidad de Jaén, orientado a la Ingeniería del Software.</p>
+        </div>
+
+        <!-- EL MENÚ: cada enlace es el recuadro del centro de una telaraña.
+             El href apunta al id de una <section> de más abajo.
+             El sitio de cada uno está en estilos.css, en ".mapa li" -->
+        <nav aria-label="Apartados">
+          <ul class="mapa">
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#estudios">Estudios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="escena" id="sobre-mi">
+      <div class="panel">
+        <h2>Sobre mí</h2>
+        <p>Lo que más he disfrutado de la carrera hasta ahora es la programación orientada a objetos en C++ y las prácticas de ciberseguridad, sobre todo criptografía e ingeniería inversa, además del diseño web, el diseño gráfico y el 3D.</p>
+        <p>El diseño de esta web es idea mía y la programé con ayuda de Claude. La estoy usando para aprender HTML, CSS y JavaScript.</p>
+        <p>Busco seguir aprendiendo sobre el mundo de la informática, el cual evoluciona como nunca antes en estos tiempos.</p>
+      </div>
+    </section>
+
+    <section class="escena" id="proyectos">
+      <div class="panel panel-ancho">
+        <h2>Proyectos</h2>
+
+        <!-- <article> es para cosas que tienen sentido por sí solas -->
+        <article class="proyecto">
+          <h3>Recomendador de comidas</h3>
+          <div>
+            <p>Un agente que propone qué comer: puntúa cada plato y penaliza repetir el mismo tipo de comida. Sigo desarrollándolo.</p>
+            <p class="detalle">Python, Gemini y Claude. Repositorio todavía no publicado.</p>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <h3>Red Dead Redemption en C++</h3>
+          <div>
+            <p>Recreación sencilla del videojuego, sin gráficos, con vaqueros, armas, caballos y cuadrillas. La hice para practicar herencia, clases abstractas y punteros.</p>
+            <p class="detalle">C++ y CMake.</p>
+            <p><a href="https://github.com/Escrotion/Red-Dead-Redemption-">Ver el código en C++</a></p>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <h3>Calculadora de tiempo</h3>
+          <div>
+            <p>Dice qué hora será al sumar minutos u horas, y suma cantidades de minutos. La hice para usarla yo.</p>
+            <p class="detalle">Una versión de terminal en Python y otra web.</p>
+            <p><a href="https://github.com/Escrotion/Calculadora-Tiempo">Ver el código de la calculadora</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="escena" id="habilidades">
+      <div class="panel">
+        <h2>Habilidades</h2>
+        <!-- <dl> es una lista de términos (dt) con su explicación (dd) -->
+        <dl class="habilidades">
+          <div>
+            <dt>C++</dt>
+            <dd>Programación orientada a objetos, herencia y memoria con punteros.</dd>
+          </div>
+          <div>
+            <dt>Python</dt>
+            <dd>Diseño de algoritmos y prácticas de inteligencia artificial.</dd>
+          </div>
+          <div>
+            <dt>Linux y redes</dt>
+            <dd>Scripts en Bash, administración de usuarios y servicios como SSH y NGINX, y análisis de tráfico con Wireshark.</dd>
+          </div>
+          <div>
+            <dt>Ciberseguridad</dt>
+            <dd>Prácticas de criptografía e ingeniería inversa.</dd>
+          </div>
+          <div>
+            <dt>Aprendiendo ahora</dt>
+            <dd>HTML, CSS y JavaScript, con esta web.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="escena" id="estudios">
+      <div class="panel">
+        <h2>Estudios</h2>
+        <h3>Grado en Ingeniería Informática</h3>
+        <p>Universidad de Jaén. Actualmente en tercero de carrera.</p>
+        <p>Algunas prácticas que he hecho:</p>
+        <dl class="habilidades">
+          <div>
+            <dt>Diseño de Algoritmos</dt>
+            <dd>Problemas en Python: caminos mínimos con Dijkstra, la mochila con programación dinámica y el recorrido del caballo con vuelta atrás.</dd>
+          </div>
+          <div>
+            <dt>Inteligencia Artificial</dt>
+            <dd>En pareja, agentes que juegan a Pac-Man con búsqueda A* y minimax con poda alfa-beta.</dd>
+          </div>
+          <div>
+            <dt>Redes</dt>
+            <dd>Un chat cliente-servidor en C++ con sockets UDP.</dd>
+          </div>
+        </dl>
+        <p>Asignaturas que me gustan: Informática Gráfica, Interacción Persona-Ordenador, Metaheurísticas y Fundamentos de Bases de Datos.</p>
+      </div>
+    </section>
+
+    <section class="escena" id="contacto">
+      <div class="panel">
+        <h2>Contacto</h2>
+        <p>Si quieres hablar de un proyecto o de unas prácticas, escríbeme.</p>
+        <ul class="contacto">
+          <li><span>Correo</span> <a href="mailto:prodgni461@gmail.com">prodgni461@gmail.com</a></li>
+          <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/pablo-rodr%C3%ADguez-gniadek-164238383">Pablo Rodríguez Gniadek</a></li>
+          <li><span>GitHub</span> <a href="https://github.com/Escrotion">github.com/Escrotion</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

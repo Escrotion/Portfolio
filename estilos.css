@@ -1,0 +1,270 @@
+/* ==========================================================
+   ESTILOS DEL PORTFOLIO
+   1. Fuentes y colores
+   2. Página normal (funciona sin JavaScript)
+   3. Contenido de cada cuadro
+   4. Modo viaje (cuando JavaScript pone la clase "viaje" en <html>)
+   5. Pantallas pequeñas
+   ========================================================== */
+
+
+/* ---------- 1. Fuentes y colores ---------- */
+
+@font-face {
+  font-family: "Grenze";              /* títulos: trazos afilados */
+  src: url("fuentes/grenze-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";             /* texto normal */
+  src: url("fuentes/archivo-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fuentes/archivo-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Variables: cambia un color aquí y cambia en toda la página.
+   Los colores del fondo animado están al principio de telaranas.js. */
+:root {
+  --noche: #02040b;       /* lo más oscuro del fondo */
+  --azul: #174a78;        /* lo más claro del fondo */
+  --tinta: #040a18;       /* recuadros y sombra detrás del texto */
+  --seda: #f2f5fa;        /* texto */
+  --seda-suave: #b3c4d8;  /* texto secundario */
+  --brillo: #6fb4ea;      /* subrayados */
+  --hueco: #ffd27a;       /* lo que falta por rellenar */
+
+  --alto-controles: 4rem;
+}
+
+
+/* ---------- 2. Página normal ---------- */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(100deg, var(--noche) 30%, var(--azul)) fixed var(--noche);
+  color: var(--seda);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+h1, h2, h3, dt, .credito {
+  font-family: "Grenze", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(3.25rem, min(10vw, 12vh), 7rem); line-height: 0.9; }
+h2 { font-size: clamp(2.5rem, 6vw, 3.75rem); }
+h3 { font-size: 1.6rem; }
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: var(--brillo); }
+a:hover { text-decoration-thickness: 3px; }
+
+/* Contorno visible para quien navega con teclado */
+:focus-visible { outline: 3px solid var(--hueco); outline-offset: 4px; }
+section:focus { outline: none; }
+
+button, .boton {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--seda);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--seda);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .boton:hover, .boton { background: var(--seda); color: var(--tinta); }
+.boton:hover { background: #fff; }
+
+.controles {
+  position: fixed;
+  inset: 0 0 auto;         /* pegados arriba, de lado a lado */
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--alto-controles);
+  padding: 0 1.5rem;
+  pointer-events: none;    /* el hueco entre los dos botones no estorba */
+}
+.controles > * { padding: 0.35rem 0.9rem; background: var(--tinta); color: var(--seda); font-size: 0.95rem; pointer-events: auto; }
+.controles > *:hover { background: var(--seda); color: var(--tinta); }
+#boton-modo { margin-left: auto; }
+
+.escena { padding: 2rem 1rem; scroll-margin-top: var(--alto-controles); }
+.escena:first-child { padding-top: calc(var(--alto-controles) + 3rem); }
+
+.panel {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: 2.5rem;
+  background: var(--tinta);
+}
+.panel-ancho { width: min(100%, 56rem); }
+.panel > * + * { margin-top: 1.1rem; }   /* aire entre un elemento y el siguiente */
+
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#lienzo-fondo { z-index: -1; }
+#lienzo-frente { z-index: 3; }
+.intro { display: none; }
+[hidden] { display: none !important; }
+
+
+/* ---------- 3. Contenido de cada cuadro ---------- */
+
+.hueco {
+  background: none;
+  color: var(--hueco);
+  text-decoration: underline dashed 2px;
+  text-underline-offset: 0.25em;
+}
+h1 .hueco { display: inline-block; font-size: 0.5em; line-height: 1.3; vertical-align: middle; }
+
+.entradilla { max-width: 34rem; font-size: 1.2rem; }
+.presentacion > * + * { margin-top: 1.1rem; }
+
+/* Los recuadros del menú */
+.mapa { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.mapa a {
+  display: block;
+  padding: 0.45rem 1rem 0.55rem;
+  border: 2px solid var(--seda-suave);
+  background: var(--tinta);
+  font-family: "Grenze", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mapa a:hover, .mapa a:focus-visible { border-color: var(--seda); background: var(--seda); color: var(--tinta); }
+
+/* Rejilla: el nombre a la izquierda y la explicación a la derecha */
+.proyecto, .habilidades > div {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 0.3rem 2rem;
+}
+.panel > .proyecto { margin-top: 1.6rem; }
+.proyecto p + p { margin-top: 0.3rem; }
+.detalle { color: var(--seda-suave); }
+
+.habilidades { display: grid; gap: 1.3rem; }
+.habilidades > div { grid-template-columns: 12rem 1fr; }
+dt { font-size: 1.6rem; }
+
+.asignaturas { columns: 2; column-gap: 2rem; }
+.asignaturas li { break-inside: avoid; padding: 0.2rem 0; }
+
+.contacto li { display: grid; grid-template-columns: 6rem 1fr; padding: 0.4rem 0; }
+.contacto span { color: var(--seda-suave); }
+.contacto .hueco { justify-self: start; }
+
+
+/* ---------- 4. Modo viaje ----------
+   JavaScript añade class="viaje" a <html>. Entonces los cuadros dejan de ir
+   uno debajo de otro: se quedan fijos en la pantalla y JavaScript los acerca
+   y los aleja. Las <section> quedan vacías, pero su altura crea el scroll. */
+
+.viaje .escena { padding: 0; }
+.viaje .panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+  background: none;          /* sin recuadro: el texto va sobre la telaraña */
+  transform-origin: 0 0;     /* así las cuentas de JavaScript son más fáciles */
+}
+.viaje .panel { width: min(100% - 5rem, 42rem); padding: 0.5rem; }
+.viaje .panel-ancho { width: min(100% - 5rem, 56rem); }
+.viaje .panel-inicio { width: calc(100% - 5rem); height: max(30rem, 100svh - 9rem); }
+.viaje .presentacion { position: relative; width: min(34rem, 46%); }
+
+/* Cada recuadro va en un punto del cuadro: --x y --y dicen cuál.
+   JavaScript dibuja una telaraña con el centro justo ahí. */
+.viaje .mapa { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
+.viaje .mapa li { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; pointer-events: auto; }
+.mapa li:nth-child(1) { --x: 57%; --y: 22%; }
+.mapa li:nth-child(2) { --x: 86%; --y: 30%; }
+.mapa li:nth-child(3) { --x: 52%; --y: 73%; }
+.mapa li:nth-child(4) { --x: 19%; --y: 78%; }
+.mapa li:nth-child(5) { --x: 80%; --y: 77%; }
+
+/* Una sombra borrosa detrás del texto apaga los hilos justo ahí.
+   No se ve como un recuadro, pero sin ella costaría leer. */
+.viaje .panel:not(.panel-inicio)::before, .viaje .presentacion::before {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+  z-index: -1;
+  background: var(--tinta);
+  opacity: 0.8;
+  filter: blur(2.4rem);
+}
+
+/* Los créditos de la intro */
+.viaje.en-intro .intro { display: block; }
+.credito {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  max-width: 11em;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  opacity: 0;
+  transform-origin: 0 0;
+}
+#boton-saltar {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  z-index: 6;
+  translate: -50% 0;
+  background: var(--tinta);
+}
+#boton-saltar:hover { background: var(--seda); }
+
+
+/* ---------- 5. Pantallas pequeñas ---------- */
+
+@media (max-width: 44rem) {
+  :root { --alto-controles: 3.4rem; }
+  body { font-size: 1rem; }
+
+  .controles { gap: 0.5rem; padding: 0 0.75rem; }
+  .controles > * { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
+
+  .panel { padding: 1.5rem; }
+  .viaje .panel, .viaje .panel-ancho, .viaje .panel-inicio { width: calc(100% - 3.5rem); padding: 0; }
+  .viaje .panel-inicio { height: auto; }
+  .viaje .presentacion { width: 100%; }
+  .entradilla { font-size: 1.05rem; }
+
+  /* En el móvil las telarañas van debajo del nombre, en zigzag */
+  .viaje .mapa { position: relative; height: 31rem; }
+  .mapa a { font-size: 1.35rem; }
+  .mapa li:nth-child(1) { --x: 32%; --y: 17%; }
+  .mapa li:nth-child(2) { --x: 68%; --y: 33%; }
+  .mapa li:nth-child(3) { --x: 32%; --y: 50%; }
+  .mapa li:nth-child(4) { --x: 68%; --y: 67%; }
+  .mapa li:nth-child(5) { --x: 32%; --y: 84%; }
+
+  .proyecto, .habilidades > div { grid-template-columns: 1fr; }
+  .asignaturas { columns: 1; }
+  .contacto li { grid-template-columns: 5rem 1fr; }
+}
