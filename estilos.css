@@ -224,7 +224,7 @@ dt { font-size: 1.6rem; }
   top: 0;
   left: 0;
   z-index: 2;
-  max-width: 11em;
+  max-width: min(11em,80vw);
   font-size: clamp(2.2rem, 6vw, 4.5rem);
   opacity: 0;
   transform-origin: 0 0;
